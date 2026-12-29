@@ -2,7 +2,6 @@
 
 > **Smart colorized diff viewer, structural change summarizer, and commit safety reviewer for the [Pi Coding Agent](https://pi.dev) (`@earendil-works/pi-coding-agent`).**
 
-[![npm version](https://img.shields.io/npm/v/pi-smart-diff.svg)](https://www.npmjs.com/package/pi-smart-diff)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Pi Package](https://img.shields.io/badge/pi--package-ready-blueviolet.svg)](https://pi.dev/packages)
 
@@ -24,11 +23,7 @@
 Install directly into Pi using the package manager:
 
 ```bash
-# Install via git (recommended for GitHub):
 pi install git:github.com/vjymisal0/pi-smart-diff
-
-# Or install from npm:
-pi install npm:pi-smart-diff
 ```
 
 ### Try Without Installing
