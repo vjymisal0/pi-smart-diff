@@ -83,6 +83,12 @@ npm run build
 npm test
 ```
 
+GitHub Actions runs the build and tests on every pull request and push to `main`.
+
+### Releasing
+
+The package is installed from this repository, not from npm, so `main` is what people get. For a version, raise `version` in `package.json`, merge to `main` once CI passes, then create a GitHub release with a `vX.Y.Z` tag.
+
 ---
 
 ## 📄 License
