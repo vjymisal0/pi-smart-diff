@@ -2,7 +2,7 @@
  * Git Execution & Service Wrapper
  */
 
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 export interface GitDiffOptions {
   staged?: boolean;
@@ -13,7 +13,7 @@ export interface GitDiffOptions {
 
 export function isGitRepository(cwd = process.cwd()): boolean {
   try {
-    execSync("git rev-parse --is-inside-work-tree", {
+    execFileSync("git", ["rev-parse", "--is-inside-work-tree"], {
       cwd,
       stdio: "ignore",
       windowsHide: true,
@@ -27,23 +27,22 @@ export function isGitRepository(cwd = process.cwd()): boolean {
 export function getRawGitDiff(options: GitDiffOptions = {}): string {
   const { staged = false, ref, path, cwd = process.cwd() } = options;
 
-  const args = ["diff"];
+  // Preserve unified format with context
+  const args = ["diff", "-U3"];
   if (staged) {
     args.push("--staged");
   } else if (ref) {
-    args.push(ref);
+    // A ref that starts with "-" must not be read as an option.
+    args.push("--end-of-options", ref);
   }
-
-  // Preserve unified format with context
-  args.push("-U3");
 
   if (path) {
     args.push("--", path);
   }
 
   try {
-    const cmd = `git ${args.join(" ")}`;
-    return execSync(cmd, {
+    // No shell: the path and ref reach git as plain arguments.
+    return execFileSync("git", args, {
       cwd,
       encoding: "utf-8",
       maxBuffer: 10 * 1024 * 1024, // 10MB buffer
@@ -57,7 +56,7 @@ export function getRawGitDiff(options: GitDiffOptions = {}): string {
 
 export function getRepoBranch(cwd = process.cwd()): string {
   try {
-    return execSync("git rev-parse --abbrev-ref HEAD", {
+    return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
       cwd,
       encoding: "utf-8",
       windowsHide: true,

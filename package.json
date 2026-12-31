@@ -1,6 +1,6 @@
 {
   "name": "pi-smart-diff",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Smart colorized diff viewer, structural change summarizer, and commit safety reviewer for the Pi Coding Agent",
   "author": "Vijay Misal <misalvijay153@gmail.com>",
   "license": "MIT",
